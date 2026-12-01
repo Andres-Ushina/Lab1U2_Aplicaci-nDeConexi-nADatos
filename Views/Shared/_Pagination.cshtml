@@ -1,0 +1,44 @@
+@{
+    var currentPage = (int)ViewBag.CurrentPage;
+    var totalPages = (int)ViewBag.TotalPages;
+    var totalItems = (int)ViewBag.TotalItems;
+}
+
+@if (totalItems == 0)
+{
+    <p class="alert alert-info mt-3" role="status">No hay registros. Total: 0.</p>
+}
+else
+{
+    <nav aria-label="Paginación de resultados">
+        <ul class="pagination flex-wrap">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                @if (currentPage == 1)
+                {
+                    <span class="page-link">Anterior</span>
+                }
+                else
+                {
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)">Anterior</a>
+                }
+            </li>
+            @for (var pageNumber = 1; pageNumber <= totalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@pageNumber" aria-current="@(pageNumber == currentPage ? "page" : null)">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                @if (currentPage == totalPages)
+                {
+                    <span class="page-link">Siguiente</span>
+                }
+                else
+                {
+                    <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)">Siguiente</a>
+                }
+            </li>
+        </ul>
+    </nav>
+    <p class="text-muted">Mostrando página @currentPage de @totalPages. Total de registros: @totalItems.</p>
+}

@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="dashboard-header">
+    <h1>Panel principal</h1>
+    <p>Consulta los indicadores generales y accede a los módulos del sistema.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Categorías</span><strong>@ViewBag.TotalCategories</strong><a asp-controller="Categories" asp-action="Index">Ver categorías</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Clientes</span><strong>@ViewBag.TotalCustomers</strong><a asp-controller="Customers" asp-action="Index">Ver clientes</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Empleados</span><strong>@ViewBag.TotalEmployees</strong><a asp-controller="Employees" asp-action="Index">Ver empleados</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Pedidos</span><strong>@ViewBag.TotalOrders</strong><a asp-controller="Orders" asp-action="Index">Ver pedidos</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Productos</span><strong>@ViewBag.TotalProducts</strong><a asp-controller="Products" asp-action="Index">Ver productos</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Transportistas</span><strong>@ViewBag.TotalShippers</strong><a asp-controller="Shippers" asp-action="Index">Ver transportistas</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Proveedores</span><strong>@ViewBag.TotalSuppliers</strong><a asp-controller="Suppliers" asp-action="Index">Ver proveedores</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Regiones</span><strong>@ViewBag.TotalRegions</strong><a asp-controller="Regions" asp-action="Index">Ver regiones</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Territorios</span><strong>@ViewBag.TotalTerritories</strong><a asp-controller="Territories" asp-action="Index">Ver territorios</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Detalles de pedidos</span><strong>@ViewBag.TotalOrderDetails</strong><a asp-controller="OrderDetails" asp-action="Index">Ver detalles</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Territorios asignados a empleados</span><strong>@ViewBag.TotalEmployeeTerritories</strong><a asp-controller="Employees" asp-action="Index">Ver empleados</a></article></div>
+    <div class="col-sm-6 col-lg-4"><article class="stat-card"><span>Estados</span><strong>@ViewBag.TotalUsStates</strong><a asp-controller="UsStates" asp-action="Index">Ver estados</a></article></div>
+</div>
